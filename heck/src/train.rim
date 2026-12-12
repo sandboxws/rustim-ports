@@ -17,11 +17,8 @@ use crate.{capitalize, transform}
 /// let sentence = "We are going to inherit the earth.";
 /// assert_eq!(sentence.to_train_case(), "We-Are-Going-To-Inherit-The-Earth");
 /// ```
-pub trait ToTrainCase: ToOwned
+pub trait ToTrainCase: ToOwned for str
   /// Convert this type to Train-Case.
-  fn to_train_case(self) -> Self.Owned
-
-impl ToTrainCase for str
   fn to_train_case(self) -> Self.Owned = AsTrainCase(self).to_string()
 
 /// This wrapper performs a train case conversion in [`fmt::Display`].
@@ -36,13 +33,9 @@ impl ToTrainCase for str
 /// ```
 pub struct AsTrainCase[T: AsRef[str]](pub T)
 
-impl[T: AsRef[str]] fmt.Display for AsTrainCase[T]
-  fn fmt(self, f: &mut fmt.Formatter) -> fmt.Result = transform(
-    self.0.as_ref(),
-    capitalize,
-    f => write(f, "-"),
-    f
-  )
+  impl fmt.Display
+    fn fmt(self, f: &mut fmt.Formatter) -> fmt.Result
+      transform(self.0.as_ref(), capitalize, f => write(f, "-"), f)
 
 @cfg(test)
 mod tests

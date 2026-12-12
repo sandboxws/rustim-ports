@@ -1,4 +1,4 @@
-use alloc.{borrow.ToOwned, fmt, string.{String, ToString}}
+use alloc.{borrow.ToOwned, fmt, string.ToString}
 
 use crate.{lowercase, transform}
 
@@ -14,9 +14,9 @@ use crate.{lowercase, transform}
 /// let sentence = "We carry a new world here, in our hearts.";
 /// assert_eq!(sentence.to_snake_case(), "we_carry_a_new_world_here_in_our_hearts");
 /// ```
-pub trait ToSnakeCase: ToOwned
+pub trait ToSnakeCase: ToOwned for str
   /// Convert this type to snake case.
-  fn to_snake_case(self) -> Self.Owned
+  fn to_snake_case(self) -> Self.Owned = AsSnakeCase(self).to_string()
 
 /// Oh heck, `SnekCase` is an alias for [`ToSnakeCase`]. See ToSnakeCase for
 /// more documentation.
@@ -26,9 +26,6 @@ pub trait ToSnekCase: ToOwned
 
 impl[T: ?Sized + ToSnakeCase] ToSnekCase for T
   fn to_snek_case(self) -> Self.Owned = self.to_snake_case()
-
-impl ToSnakeCase for str
-  fn to_snake_case(self) -> String = AsSnakeCase(self).to_string()
 
 /// This wrapper performs a snake case conversion in [`fmt::Display`].
 ///
@@ -42,13 +39,9 @@ impl ToSnakeCase for str
 /// ```
 pub struct AsSnakeCase[T: AsRef[str]](pub T)
 
-impl[T: AsRef[str]] fmt.Display for AsSnakeCase[T]
-  fn fmt(self, f: &mut fmt.Formatter) -> fmt.Result = transform(
-    self.0.as_ref(),
-    lowercase,
-    f => write(f, "_"),
-    f
-  )
+  impl fmt.Display
+    fn fmt(self, f: &mut fmt.Formatter) -> fmt.Result
+      transform(self.0.as_ref(), lowercase, f => write(f, "_"), f)
 
 @cfg(test)
 mod tests

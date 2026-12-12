@@ -17,9 +17,9 @@ use crate.{transform, uppercase}
 /// let sentence = "That world is growing in this minute.";
 /// assert_eq!(sentence.to_shouty_snake_case(), "THAT_WORLD_IS_GROWING_IN_THIS_MINUTE");
 /// ```
-pub trait ToShoutySnakeCase: ToOwned
+pub trait ToShoutySnakeCase: ToOwned for str
   /// Convert this type to shouty snake case.
-  fn to_shouty_snake_case(self) -> Self.Owned
+  fn to_shouty_snake_case(self) -> Self.Owned = AsShoutySnakeCase(self).to_string()
 
 /// Oh heck, `ToShoutySnekCase` is an alias for [`ToShoutySnakeCase`]. See
 /// ToShoutySnakeCase for more documentation.
@@ -30,9 +30,6 @@ pub trait ToShoutySnekCase: ToOwned
 
 impl[T: ?Sized + ToShoutySnakeCase] ToShoutySnekCase for T
   fn TO_SHOUTY_SNEK_CASE(self) -> Self.Owned = self.to_shouty_snake_case()
-
-impl ToShoutySnakeCase for str
-  fn to_shouty_snake_case(self) -> Self.Owned = AsShoutySnakeCase(self).to_string()
 
 /// This wrapper performs a shouty snake  case conversion in [`fmt::Display`].
 ///
@@ -46,13 +43,9 @@ impl ToShoutySnakeCase for str
 /// ```
 pub struct AsShoutySnakeCase[T: AsRef[str]](pub T)
 
-impl[T: AsRef[str]] fmt.Display for AsShoutySnakeCase[T]
-  fn fmt(self, f: &mut fmt.Formatter) -> fmt.Result = transform(
-    self.0.as_ref(),
-    uppercase,
-    f => write(f, "_"),
-    f
-  )
+  impl fmt.Display
+    fn fmt(self, f: &mut fmt.Formatter) -> fmt.Result
+      transform(self.0.as_ref(), uppercase, f => write(f, "_"), f)
 
 @cfg(test)
 mod tests

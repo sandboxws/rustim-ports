@@ -72,7 +72,9 @@ pub use upper_camel.{
 
 use core.fmt
 
-fn transform[F, G](s: &str, mut with_word: F, mut boundary: G, f: &mut fmt.Formatter) -> fmt.Result where F: FnMut(&str, &mut fmt.Formatter) -> fmt.Result, G: FnMut(&mut fmt.Formatter) -> fmt.Result
+fn transform[F, G](s: &str, mut with_word: F, mut boundary: G, f: &mut fmt.Formatter) -> fmt.Result
+  where F: FnMut(&str, &mut fmt.Formatter) -> fmt.Result,
+    G: FnMut(&mut fmt.Formatter) -> fmt.Result
   /// Tracks the current 'mode' of the transformation algorithm as it scans
   /// the input string.
   ///
@@ -151,20 +153,20 @@ fn lowercase(s: &str, f: &mut fmt.Formatter) -> fmt.Result
     if c == 'Σ' and chars.peek().is_none()
       write(f, "ς")?
     else
-      write(f, "{}", c.to_lowercase())?
+      write(f, "{c.to_lowercase()}")?
 
   Ok(())
 
 fn uppercase(s: &str, f: &mut fmt.Formatter) -> fmt.Result
   for c in s.chars()
-    write(f, "{}", c.to_uppercase())?
+    write(f, "{c.to_uppercase()}")?
 
   Ok(())
 
 fn capitalize(s: &str, f: &mut fmt.Formatter) -> fmt.Result
   let mut char_indices = s.char_indices()
   if let Some((_, c)) = char_indices.next()
-    write(f, "{}", c.to_uppercase())?
+    write(f, "{c.to_uppercase()}")?
     if let Some((i, _)) = char_indices.next()
       lowercase(&s[i..], f)?
 
