@@ -25,36 +25,28 @@ macro_rules! assert_delta
       }
   };
 
-@test
-fn hamming_works()
+test "hamming works"
   match hamming("hamming", "hammers")
     Ok(distance) -> assert_eq(3, distance)
     Err(why) -> panic("{:?}", why)
 
-@test
-fn levenshtein_works()
+test "levenshtein works"
   assert_eq(3, levenshtein("kitten", "sitting"))
 
-@test
-fn normalized_levenshtein_works()
+test "normalized levenshtein works"
   assert_delta!(0.57142, normalized_levenshtein("kitten", "sitting"))
 
-@test
-fn osa_distance_works()
+test "osa distance works"
   assert_eq(3, osa_distance("ac", "cba"))
 
-@test
-fn damerau_levenshtein_works()
+test "damerau levenshtein works"
   assert_eq(2, damerau_levenshtein("ac", "cba"))
 
-@test
-fn normalized_damerau_levenshtein_works()
+test "normalized damerau levenshtein works"
   assert_delta!(0.27272, normalized_damerau_levenshtein("levenshtein", "löwenbräu"))
 
-@test
-fn jaro_works()
+test "jaro works"
   assert_delta!(0.392, jaro("Friedrich Nietzsche", "Jean-Paul Sartre"), 0.001)
 
-@test
-fn jaro_winkler_works()
+test "jaro winkler works"
   assert_delta!(0.866, jaro_winkler("cheeseburger", "cheese fries"), 0.001)
