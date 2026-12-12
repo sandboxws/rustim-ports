@@ -10,8 +10,15 @@ have not reviewed them: for real use, depend on the originals on crates.io.
 
 ## The ports
 
-| Port | Upstream | Version | License |
-|---|---|---|---|
+| Port | Upstream | Version | License | Upstream tests | Code lines, Rust → Rustim |
+|---|---|---|---|---|---|
+| [strsim](strsim/PORT.md) | [rapidfuzz/strsim-rs](https://github.com/rapidfuzz/strsim-rs) | 0.11.1 | MIT | 107 of 107 pass | 1,108 → 729 (−34%) |
+| [heck](heck/PORT.md) | [withoutboats/heck](https://github.com/withoutboats/heck) | 0.5.0 | MIT or Apache-2.0 | 127 of 127 pass | 510 → 380 (−25%) |
+
+Each port's `PORT.md` gives its upstream commit, the checks and their
+results, and a piece of the code in both spellings. Both ports were
+translated with `rim` 1.0.0. `rim` itself, built with both of them in
+place of the crates.io originals, passes its own test suite.
 
 ## How a port is made
 
