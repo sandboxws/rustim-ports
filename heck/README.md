@@ -1,5 +1,10 @@
 # **heck** is a case conversion library
 
+> **This is an unofficial [Rustim](https://github.com/sandboxws/rustim) port of heck
+> 0.5.0.** Its Rust was translated to Rustim; [PORT.md](PORT.md) says how, and how it
+> was checked. The rest of this README is upstream's. For real use, depend on `heck`
+> from crates.io.
+
 !["I specifically requested the opposite of this."](./no_step_on_snek.png)
 
 This library exists to provide case conversion between common cases like

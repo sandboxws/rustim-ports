@@ -31,6 +31,7 @@ The library is the work of strsim's authors. For real use, depend on
 |---|---|
 | `rim test` (Rust 1.100) | 88 unit, 8 integration and 11 doc tests pass, as upstream's do. The test names are upstream's. |
 | Public API, `cargo public-api` on `rim eject`'s output | The same 33 lines as for upstream |
+| `cargo semver-checks` against upstream | 208 checks pass: no semver update required |
 | `rim clippy --all-targets` (Rust 1.100) | The same two findings as upstream's own source (`needless_lifetimes`, `implicit_saturating_sub`) |
 | `rim fmt --check` | Passes |
 | `rim bench` (nightly) | Within 0.5% of upstream on all ten benchmarks |

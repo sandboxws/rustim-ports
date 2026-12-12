@@ -1,3 +1,5 @@
+// Translated to Rustim from heck 0.5.0 (withoutboats/heck at 0706933).
+
 use alloc.{borrow.ToOwned, fmt, string.ToString}
 
 use crate.{lowercase, transform}
