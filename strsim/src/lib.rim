@@ -174,10 +174,8 @@ pub fn generic_jaro_winkler[a, b, Iter1, Iter2, Elem1, Elem2](a: &a Iter1, b: &b
 /// assert!((0.866 - jaro_winkler("cheeseburger", "cheese fries")).abs() <
 ///         0.001);
 /// ```
-pub fn jaro_winkler(a: &str, b: &str) -> f64 = generic_jaro_winkler(
-  &StringWrapper(a),
-  &StringWrapper(b)
-)
+pub fn jaro_winkler(a: &str, b: &str) -> f64
+  generic_jaro_winkler(&StringWrapper(a), &StringWrapper(b))
 
 /// Calculates the minimum number of insertions, deletions, and substitutions
 /// required to change one sequence into the other.
@@ -217,10 +215,8 @@ pub fn generic_levenshtein[a, b, Iter1, Iter2, Elem1, Elem2](a: &a Iter1, b: &b 
 ///
 /// assert_eq!(3, levenshtein("kitten", "sitting"));
 /// ```
-pub fn levenshtein(a: &str, b: &str) -> usize = generic_levenshtein(
-  &StringWrapper(a),
-  &StringWrapper(b)
-)
+pub fn levenshtein(a: &str, b: &str) -> usize
+  generic_levenshtein(&StringWrapper(a), &StringWrapper(b))
 
 /// Calculates a normalized score of the Levenshtein algorithm between 0.0 and
 /// 1.0 (inclusive), where 1.0 means the strings are the same.
@@ -539,12 +535,8 @@ fn damerau_levenshtein_impl[Iter1, Iter2](
 ///
 /// assert_eq!(2, damerau_levenshtein("ab", "bca"));
 /// ```
-pub fn damerau_levenshtein(a: &str, b: &str) -> usize = damerau_levenshtein_impl(
-  a.chars(),
-  a.chars().count(),
-  b.chars(),
-  b.chars().count()
-)
+pub fn damerau_levenshtein(a: &str, b: &str) -> usize
+  damerau_levenshtein_impl(a.chars(), a.chars().count(), b.chars(), b.chars().count())
 
 /// Calculates a normalized score of the Damerau–Levenshtein algorithm between
 /// 0.0 and 1.0 (inclusive), where 1.0 means the strings are the same.
