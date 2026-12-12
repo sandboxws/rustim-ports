@@ -46,7 +46,7 @@ comments and whitespace, in `src`, `tests` and `benches`:
 |---|---|---|
 | Rust (upstream) | 1,108 | 24,175 |
 | Rustim, as imported | 822 (−26%) | 23,023 (−5%) |
-| Rustim, polished | 726 (−34%) | 22,438 (−7%) |
+| Rustim, polished | 729 (−34%) | 22,438 (−7%) |
 
 ## Side by side
 
@@ -82,7 +82,8 @@ where
 
 ```
 pub fn generic_levenshtein[a, b, Iter1, Iter2, Elem1, Elem2](a: &a Iter1, b: &b Iter2) -> usize
-  where &a Iter1: IntoIterator[Item = Elem1], &b Iter2: IntoIterator[Item = Elem2],
+  where &a Iter1: IntoIterator[Item = Elem1],
+    &b Iter2: IntoIterator[Item = Elem2],
     Elem1: PartialEq[Elem2]
   let b_len = b.into_iter().count()
 

@@ -77,7 +77,8 @@ pub fn hamming(a: &str, b: &str) -> HammingResult = generic_hamming(a.chars(), b
 /// Calculates the Jaro similarity between two sequences. The returned value
 /// is between 0.0 and 1.0 (higher value means more similar).
 pub fn generic_jaro[a, b, Iter1, Iter2, Elem1, Elem2](a: &a Iter1, b: &b Iter2) -> f64
-  where &a Iter1: IntoIterator[Item = Elem1], &b Iter2: IntoIterator[Item = Elem2],
+  where &a Iter1: IntoIterator[Item = Elem1],
+    &b Iter2: IntoIterator[Item = Elem2],
     Elem1: PartialEq[Elem2]
   let a_len = a.into_iter().count()
   let b_len = b.into_iter().count()
@@ -152,7 +153,8 @@ pub fn jaro(a: &str, b: &str) -> f64 = generic_jaro(&StringWrapper(a), &StringWr
 
 /// Like Jaro but gives a boost to sequences that have a common prefix.
 pub fn generic_jaro_winkler[a, b, Iter1, Iter2, Elem1, Elem2](a: &a Iter1, b: &b Iter2) -> f64
-  where &a Iter1: IntoIterator[Item = Elem1], &b Iter2: IntoIterator[Item = Elem2],
+  where &a Iter1: IntoIterator[Item = Elem1],
+    &b Iter2: IntoIterator[Item = Elem2],
     Elem1: PartialEq[Elem2]
   let sim = generic_jaro(a, b)
 
@@ -188,7 +190,8 @@ pub fn jaro_winkler(a: &str, b: &str) -> f64
 /// assert_eq!(3, generic_levenshtein(&[1,2,3], &[1,2,3,4,5,6]));
 /// ```
 pub fn generic_levenshtein[a, b, Iter1, Iter2, Elem1, Elem2](a: &a Iter1, b: &b Iter2) -> usize
-  where &a Iter1: IntoIterator[Item = Elem1], &b Iter2: IntoIterator[Item = Elem2],
+  where &a Iter1: IntoIterator[Item = Elem1],
+    &b Iter2: IntoIterator[Item = Elem2],
     Elem1: PartialEq[Elem2]
   let b_len = b.into_iter().count()
 
