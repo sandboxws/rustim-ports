@@ -1,3 +1,5 @@
+// Translated to Rustim from strsim 0.11.1 (rapidfuzz/strsim-rs at 76c5a90).
+
 extern crate strsim
 
 use strsim.{

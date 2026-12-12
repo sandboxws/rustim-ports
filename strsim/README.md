@@ -1,5 +1,10 @@
 # strsim-rs
 
+> **This is an unofficial [Rustim](https://github.com/sandboxws/rustim) port of strsim
+> 0.11.1.** Its Rust was translated to Rustim; [PORT.md](PORT.md) says how, and how it
+> was checked. The rest of this README is upstream's. For real use, depend on `strsim`
+> from crates.io.
+
 [![Crates.io](https://img.shields.io/crates/v/strsim.svg)](https://crates.io/crates/strsim)
 [![Crates.io](https://img.shields.io/crates/l/strsim.svg?maxAge=2592000)](https://github.com/rapidfuzz/strsim-rs/blob/main/LICENSE)
 [![CI status](https://github.com/rapidfuzz/strsim-rs/workflows/CI/badge.svg)](https://github.com/rapidfuzz/strsim-rs/actions?query=branch%3Amain)
